@@ -1,0 +1,56 @@
+<div class="chatbot-container">
+  <div class="header">Chatbot</div>
+
+  <!-- Messages -->
+  <div class="messages">
+    <div *ngFor="let msg of messages" [ngClass]="msg.sender">
+      <!-- Text -->
+      <div *ngIf="!msg.image && !msg.video">{{ msg.text }}</div>
+      <!-- Image -->
+      <img *ngIf="msg.image" [src]="msg.image" class="chat-image" />
+      <!-- Video -->
+      <video *ngIf="msg.video" [src]="msg.video" controls class="chat-video"></video>
+    </div>
+  </div>
+
+  <!-- Suggestions -->
+  <div class="suggestions">
+    <span
+      class="suggestion-item"
+      *ngFor="let s of suggestions"
+      (click)="clickSuggestion(s)"
+      >{{ s.question }}</span
+    >
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-area">
+    <!-- + button for image/video -->
+    <div class="upload-wrapper">
+      <button class="plus-btn" type="button" (click)="fileInput.click()">+</button>
+      <input
+        #fileInput
+        type="file"
+        accept="image/*,video/*"
+        hidden
+        (change)="handleFile($event)"
+      />
+    </div>
+
+    <!-- Text input -->
+    <input
+      type="text"
+      [(ngModel)]="userInput"
+      placeholder="Type your message..."
+    />
+
+    <!-- Inline thumbnail preview -->
+    <div class="preview-inline" *ngIf="pendingFile">
+      <img *ngIf="pendingFile.type === 'image'" [src]="pendingFile.src" />
+      <video *ngIf="pendingFile.type === 'video'" [src]="pendingFile.src" controls></video>
+      <button class="remove-btn" type="button" (click)="removePendingFile()">x</button>
+    </div>
+
+    <button class="send-btn" type="button" (click)="sendMessage()">Send</button>
+  </div>
+</div>
